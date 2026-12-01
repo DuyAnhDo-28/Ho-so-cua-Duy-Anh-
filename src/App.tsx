@@ -6,6 +6,7 @@ import { JourneySection } from './components/JourneySection';
 import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
+import { ReadingNotesSection } from './components/ReadingNotesSection';
 import { PROFILE, type ProjectItem } from './data/portfolioData';
 import { copyTextToClipboard } from './utils/clipboard';
 
@@ -41,6 +42,7 @@ export default function App() {
 
       <main className="flex-1">
         <HeroSection />
+        <ReadingNotesSection />
         <ProjectsSection onSelectProject={setSelectedProject} />
         <JourneySection />
         <ContactSection copiedEmail={copiedEmail} onCopyEmail={handleCopyEmail} />

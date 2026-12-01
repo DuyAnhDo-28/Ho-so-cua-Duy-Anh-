@@ -17,9 +17,12 @@ export function Footer() {
           <span>© 2026 Personal Portfolio</span>
         </div>
 
-        <div className="flex items-center gap-6 text-xs font-medium text-[#52525B]">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-[#52525B]">
           <a href="#gioi-thieu" className="hover:text-[#09090B] transition-colors">
             About
+          </a>
+          <a href="#reading-notes" className="hover:text-[#09090B] transition-colors">
+            Reading Notes
           </a>
           <a href="#du-an" className="hover:text-[#09090B] transition-colors">
             Projects

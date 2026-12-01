@@ -61,30 +61,31 @@ export function HeroSection() {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-8 sm:pb-10">
         {/* Editorial Magazine Cover Stage */}
         <div className="relative flex flex-col items-center md:min-h-[560px] lg:min-h-[610px] justify-end">
-          {/* Background Cover Typography Layer: MARKETING STUDENT + Handwritten "My" + Giant Black "Portfolio." */}
+          {/* Background Cover Typography Layer: MARKETING RESEARCH & CONSUMER INSIGHTS + Handwritten "My" + Giant Black "Portfolio." */}
           <div className="relative md:absolute md:inset-x-0 md:top-2 lg:top-4 z-10 flex flex-col items-center select-none pointer-events-none">
-            <p className="text-[11px] sm:text-xs font-semibold tracking-[0.26em] uppercase text-[#52525B] md:-translate-x-16 lg:-translate-x-24 mb-1 sm:mb-2">
-              Marketing Student
+            <p className="text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#52525B] text-center mb-1.5 sm:mb-2">
+              Marketing Research &amp; Consumer Insights
             </p>
 
-            <div className="relative inline-flex items-baseline justify-center">
-              {/* Calligraphic Handwritten "My" overlapping top-left of the bold P */}
+            <div className="relative inline-flex items-baseline justify-center text-[clamp(3.25rem,12.5vw,10.25rem)] leading-[0.88]">
+              {/* Calligraphic Handwritten "My" (~60% cap height of "P"), tilted -7deg with white knockout over left edge of "P" */}
               <svg
-                viewBox="0 0 180 120"
+                viewBox="0 0 170 112"
                 fill="none"
                 aria-hidden="true"
-                className="w-[74px] sm:w-[108px] md:w-[138px] lg:w-[168px] h-auto absolute -left-8 sm:-left-12 md:-left-16 lg:-left-20 top-1/2 -translate-y-[44%] -rotate-12 z-20 overflow-visible"
+                className="relative z-20 h-[0.64em] w-auto shrink-0 -mr-[0.22em] -translate-y-[0.14em] -rotate-[7deg] overflow-visible drop-shadow-[0_0_1px_#FFFFFF]"
               >
-                {/* Crisp white halo stroke so handwritten script reads cleanly where it crosses the black P */}
+                {/* Crisp white knockout border separating the Cobalt Blue script from the black P stem */}
                 <path
-                  d="M16 94 C26 62, 42 22, 52 16 C48 42, 42 66, 40 76 C52 54, 72 24, 86 14 C80 42, 72 72, 74 84 C76 92, 86 80, 96 64 M102 58 C96 72, 95 82, 102 82 C110 82, 120 68, 128 54 C121 72, 114 96, 104 108 C96 116, 86 114, 92 104 C100 92, 128 76, 152 62"
+                  d="M14 88 C26 54, 42 20, 52 14 C46 42, 41 64, 40 74 C52 52, 70 24, 84 14 C78 42, 71 70, 74 82 C77 89, 86 78, 96 62 M102 56 C96 70, 96 80, 104 80 C112 80, 122 66, 130 52 C122 72, 114 94, 104 104 C96 111, 88 108, 94 99 C103 87, 132 72, 160 56"
                   stroke="#FFFFFF"
-                  strokeWidth="8.5"
+                  strokeWidth="11"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  style={{ paintOrder: 'stroke fill' }}
                 />
                 <path
-                  d="M16 94 C26 62, 42 22, 52 16 C48 42, 42 66, 40 76 C52 54, 72 24, 86 14 C80 42, 72 72, 74 84 C76 92, 86 80, 96 64 M102 58 C96 72, 95 82, 102 82 C110 82, 120 68, 128 54 C121 72, 114 96, 104 108 C96 116, 86 114, 92 104 C100 92, 128 76, 152 62"
+                  d="M14 88 C26 54, 42 20, 52 14 C46 42, 41 64, 40 74 C52 52, 70 24, 84 14 C78 42, 71 70, 74 82 C77 89, 86 78, 96 62 M102 56 C96 70, 96 80, 104 80 C112 80, 122 66, 130 52 C122 72, 114 94, 104 104 C96 111, 88 108, 94 99 C103 87, 132 72, 160 56"
                   stroke="#1D4ED8"
                   strokeWidth="3.6"
                   strokeLinecap="round"
@@ -92,8 +93,8 @@ export function HeroSection() {
                 />
               </svg>
 
-              <h1 className="font-sans font-extrabold text-[clamp(3.75rem,13.5vw,10.5rem)] leading-[0.88] tracking-[-0.055em] text-[#09090B]">
-                Portfolio<span className="text-[#09090B]">.</span>
+              <h1 className="relative z-10 font-sans font-extrabold tracking-[-0.055em] text-[#09090B]">
+                <span className="sr-only">My </span>Portfolio<span>.</span>
               </h1>
             </div>
           </div>
@@ -161,10 +162,10 @@ export function HeroSection() {
                     whileHover={prefersReducedMotion ? undefined : { scale: 1.06 }}
                     whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                     transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                    className={`group relative w-36 h-36 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full border flex flex-col items-center justify-center text-center px-3.5 sm:px-4 cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] ${
+                    className={`group relative w-36 h-36 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full border-[1.5px] flex flex-col items-center justify-center text-center px-3.5 sm:px-4 cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] ${
                       isExpanded
-                        ? 'border-[#1D4ED8]/60 bg-gradient-to-br from-white via-[#EFF6FF] to-[#DBEAFE]/70 shadow-[0_12px_30px_rgba(29,78,216,0.14)]'
-                        : 'border-[#E4E4E7] bg-gradient-to-br from-white/95 via-[#FAFAFA]/95 to-[#EFF6FF]/65 backdrop-blur-xs shadow-[0_10px_28px_rgba(9,9,11,0.06)] hover:border-[#09090B]/40 hover:shadow-[0_14px_32px_rgba(9,9,11,0.09)]'
+                        ? 'border-[#1D4ED8]/70 bg-gradient-to-br from-white via-[#EFF6FF] to-[#DBEAFE]/70 shadow-[0_12px_30px_rgba(29,78,216,0.14)]'
+                        : 'border-[#CBD5E1] bg-gradient-to-br from-white/95 via-[#FAFAFA]/95 to-[#EFF6FF]/65 backdrop-blur-xs shadow-[0_10px_28px_rgba(9,9,11,0.06)] hover:border-[#64748B] hover:shadow-[0_14px_32px_rgba(9,9,11,0.1)]'
                     }`}
                   >
                     <span
@@ -176,7 +177,7 @@ export function HeroSection() {
                       {skill.index}
                     </span>
 
-                    <h2 className="relative mt-0.5 font-editorial text-[15px] sm:text-base lg:text-lg font-semibold leading-tight tracking-tight text-[#09090B] group-hover:text-[#1D4ED8] transition-colors duration-150">
+                    <h2 className="relative mt-0.5 font-editorial text-[14px] sm:text-[15px] lg:text-[17px] font-semibold leading-tight tracking-tight text-[#09090B] group-hover:text-[#1D4ED8] transition-colors duration-150">
                       {skill.name}
                     </h2>
 

@@ -138,22 +138,6 @@ export function ContactSection({ copiedEmail, onCopyEmail }: ContactSectionProps
                   : 'I typically respond within 24 hours to internship and collaboration inquiries.'}
               </p>
             </div>
-
-            {/* Quiet Unboxed Contact Metadata */}
-            <div className="pt-4 border-t border-[#E4E4E7] grid grid-cols-2 gap-6 text-sm">
-              <div>
-                <p className="text-xs text-[#71717A]">Availability</p>
-                <p className="mt-1 font-medium text-[#09090B]">
-                  Open to internships & projects
-                </p>
-              </div>
-              <div>
-                <p className="text-xs text-[#71717A]">Languages</p>
-                <p className="mt-1 font-medium text-[#09090B]">
-                  Vietnamese · English
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Validated Contact Form */}

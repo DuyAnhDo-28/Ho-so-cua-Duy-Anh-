@@ -4,6 +4,7 @@ import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
   { href: '#gioi-thieu', label: 'About' },
+  { href: '#reading-notes', label: 'Reading Notes' },
   { href: '#du-an', label: 'Projects' },
   { href: '#hanh-trinh', label: 'Education' },
   { href: '#lien-he', label: 'Contact' },
