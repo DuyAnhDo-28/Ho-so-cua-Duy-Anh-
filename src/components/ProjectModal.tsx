@@ -178,25 +178,27 @@ export function ProjectModal({
         </div>
 
         {/* Sticky Modal Footer Navigation */}
-        <div className="flex items-center justify-between gap-4 px-6 sm:px-8 py-4 border-t border-[#E4E4E7] bg-[#FAFAFA] shrink-0">
-          <button
-            type="button"
-            onClick={() => onSelectProject(prevProject)}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#52525B] hover:text-[#09090B] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Previous project</span>
-          </button>
+        {PROJECTS.length > 1 && (
+          <div className="flex items-center justify-between gap-4 px-6 sm:px-8 py-4 border-t border-[#E4E4E7] bg-[#FAFAFA] shrink-0">
+            <button
+              type="button"
+              onClick={() => onSelectProject(prevProject)}
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#52525B] hover:text-[#09090B] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Previous project</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => onSelectProject(nextProject)}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#09090B] hover:text-[#1D4ED8] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
-          >
-            <span>Next project</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={() => onSelectProject(nextProject)}
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#09090B] hover:text-[#1D4ED8] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+            >
+              <span>Next project</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
