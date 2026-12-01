@@ -42,8 +42,8 @@ export default function App() {
 
       <main className="flex-1">
         <HeroSection />
-        <ReadingNotesSection />
         <ProjectsSection onSelectProject={setSelectedProject} />
+        <ReadingNotesSection />
         <JourneySection />
         <ContactSection copiedEmail={copiedEmail} onCopyEmail={handleCopyEmail} />
       </main>

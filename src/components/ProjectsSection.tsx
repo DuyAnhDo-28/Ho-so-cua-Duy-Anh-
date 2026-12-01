@@ -8,7 +8,6 @@ interface ProjectsSectionProps {
 
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
-  const isSingle = PROJECTS.length === 1;
 
   return (
     <section id="du-an" className="bg-[#FAFAFA] border-b border-[#E4E4E7]">
@@ -22,15 +21,11 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           </div>
         </div>
 
-        {/* Project Gallery */}
-        <div
-          className={`mt-10 grid gap-7 ${
-            isSingle ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-          }`}
-        >
+        {/* Horizontal Stacked Project Gallery */}
+        <div className="mt-10 grid grid-cols-1 gap-7">
           {PROJECTS.map((project, index) => {
             const hasImageError = Boolean(failedImages[project.id]);
-            const leadMetric = project.metrics[0];
+            const hasCardMetadata = Boolean(project.cardMetadata?.length);
 
             return (
               <article
@@ -40,20 +35,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 <button
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  className={`text-left flex-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#1D4ED8] ${
-                    isSingle
-                      ? 'grid grid-cols-1 md:grid-cols-12 items-stretch'
-                      : 'flex flex-col'
-                  }`}
+                  className="text-left flex-1 cursor-pointer grid grid-cols-1 md:grid-cols-12 items-stretch focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#1D4ED8]"
                 >
                   {/* Editorial Media Frame with Fallback */}
-                  <div
-                    className={`relative overflow-hidden bg-[#F4F4F5] ${
-                      isSingle
-                        ? 'md:col-span-5 aspect-[4/3] md:aspect-auto md:h-full border-b md:border-b-0 md:border-r border-[#E4E4E7]'
-                        : 'aspect-[4/3] w-full border-b border-[#E4E4E7]'
-                    }`}
-                  >
+                  <div className="relative overflow-hidden bg-[#F4F4F5] md:col-span-5 aspect-[4/3] md:aspect-auto md:min-h-[300px] md:h-full border-b md:border-b-0 md:border-r border-[#E4E4E7]">
                     {!hasImageError ? (
                       <img
                         src={project.image}
@@ -77,23 +62,26 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   </div>
 
                   {/* Clean Unboxed Metadata & Narrative */}
-                  <div
-                    className={`p-6 sm:p-8 flex flex-col justify-between flex-1 ${
-                      isSingle ? 'md:col-span-7' : ''
-                    }`}
-                  >
+                  <div className="p-6 sm:p-8 flex flex-col justify-between flex-1 md:col-span-7">
                     <div>
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#71717A]">
-                        <span className="font-medium text-[#1D4ED8]">
-                          {project.categoryLabel}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono tabular-nums">{project.period}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{project.focus}</span>
-                      </div>
+                      {hasCardMetadata && (
+                        <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#71717A]">
+                          {project.cardMetadata!.map((item, metaIdx) => (
+                            <span key={item} className="inline-flex items-center gap-x-2">
+                              {metaIdx > 0 && <span aria-hidden="true">·</span>}
+                              <span
+                                className={
+                                  metaIdx === 0 ? 'font-medium text-[#1D4ED8]' : undefined
+                                }
+                              >
+                                {item}
+                              </span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
-                      <h3 className="mt-3 font-editorial text-xl sm:text-2xl font-semibold leading-snug text-[#09090B] transition-colors duration-150 group-hover:text-[#1D4ED8]">
+                      <h3 className="font-editorial text-xl sm:text-2xl font-semibold leading-snug text-[#09090B] transition-colors duration-150 group-hover:text-[#1D4ED8]">
                         {project.title}
                       </h3>
 
@@ -102,14 +90,11 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                       </p>
                     </div>
 
-                    {/* Footer Proof Line */}
-                    <div className="mt-6 pt-4 border-t border-[#E4E4E7] flex items-center justify-between gap-4">
-                      <div className="text-xs text-[#52525B]">
-                        <span className="font-mono tabular-nums font-medium text-[#09090B]">
-                          {leadMetric.value}
-                        </span>{' '}
-                        <span>{leadMetric.label.toLowerCase()}</span>
-                      </div>
+                    {/* Footer Recognition & View Details Line */}
+                    <div className="mt-6 pt-4 border-t border-[#E4E4E7] flex flex-wrap items-center justify-between gap-4">
+                      <span className="text-xs sm:text-sm font-medium text-[#09090B]">
+                        {project.recognition}
+                      </span>
 
                       <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#09090B] whitespace-nowrap shrink-0 transition-colors duration-150 group-hover:text-[#1D4ED8]">
                         View details

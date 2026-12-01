@@ -11,10 +11,10 @@ export interface CoreSkill {
   practiceNote: string;
 }
 
-export interface ProjectMetric {
-  label: string;
-  value: string;
-  context: string;
+export interface ProjectSection {
+  index: string;
+  heading: string;
+  body: string;
 }
 
 export interface ProjectItem {
@@ -24,15 +24,12 @@ export interface ProjectItem {
   categoryLabel: string;
   period: string;
   focus: string;
+  cardMetadata?: string[];
+  recognition: string;
   summary: string;
   image: string;
   imageAlt: string;
-  objective: string;
-  approach: string;
-  roleAndContribution: string;
-  keyTakeaways: string[];
-  metrics: ProjectMetric[];
-  skillsApplied: string[];
+  sections: ProjectSection[];
 }
 
 export const PROFILE = {
@@ -100,33 +97,77 @@ export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'customer-persona-notebook',
-    title: 'Customer Persona & Buying Journey Mapping for Ages 18–22',
+    id: 'cpt-postpartum-depression',
+    title:
+      'Applying Cognitive Processing Therapy (CPT) to Support Mothers with Postpartum Depression',
     category: 'research',
-    categoryLabel: 'Research & Analysis',
-    period: 'Fall 2025',
-    focus: 'Persona & Journey Mapping',
+    categoryLabel: 'Behavioral Research',
+    period: 'Hai Phong STEM 1st Prize',
+    focus: 'CPT',
+    recognition: '1st Prize — Hai Phong STEM Competition',
     summary:
-      'An analytical exercise defining target student personas and key touchpoints from initial awareness through post-purchase feedback for study essentials.',
-    image: '/src/assets/images/project_customer_persona_1795953847719.jpg',
-    imageAlt: 'Archival index cards arranged in a minimalist grid with drafting pencil on linen surface',
-    objective:
-      'Build customer-centric thinking by articulating specific motivations, friction points, and discovery channels across distinct student segments.',
-    approach:
-      'Synthesized observation notes with classmates into 3 concrete buyer personas and mapped a 5-stage decision journey highlighting high-drop-off moments.',
-    roleAndContribution:
-      'Standardized each persona profile, identified hesitation gaps during the consideration stage, and proposed transparent comparison content.',
-    keyTakeaways: [
-      'Actionable personas focus on real behaviors and hesitations rather than surface demographics alone.',
-      'Clear, honest comparisons earn the most confidence during the consideration stage.',
-      'Visualizing journey stages cleanly helps a team reach alignment faster during group reviews.',
+      'An applied behavioral research project conducted in collaboration with a medical doctor, investigating how Cognitive Processing Therapy (CPT) helps postpartum mothers reframe negative thought patterns and overcome barriers to support.',
+    image: '/assets/aistudio/1776955171327_938efc78.jpg',
+    imageAlt:
+      'Đỗ Ngọc Duy Anh and Team Technolian presenting the Mommy Care behavioral research project at the STEM competition',
+    sections: [
+      {
+        index: '01.',
+        heading: 'Research Context',
+        body: 'Postpartum depression is often under-addressed due to social stigma and internalized guilt, preventing mothers from seeking timely psychological support.',
+      },
+      {
+        index: '02.',
+        heading: 'Methodology & Expert Collaboration',
+        body: 'Studied the framework of Cognitive Processing Therapy (CPT) to identify and restructure cognitive "stuck points." Collaborated with a medical doctor to ensure clinical accuracy, ethical sensitivity, and practical applicability for postpartum mothers.',
+      },
+      {
+        index: '03.',
+        heading: 'Behavioral Insights',
+        body: 'Addressing cognitive distortions and self-blame is critical before behavioral change can occur. Structured, empathetic intervention frameworks significantly lower psychological resistance to seeking help.',
+      },
+      {
+        index: '04.',
+        heading: 'Outcome & Recognition',
+        body: 'Awarded First Prize at the STEM Competition in Hai Phong City. Strengthened my foundation in human-centered research, qualitative synthesis, and translating complex psychological insights into structured solutions.',
+      },
     ],
-    metrics: [
-      { label: 'Buyer personas', value: '03', context: 'Segmented by study & usage habits' },
-      { label: 'Journey stages', value: '05', context: 'From awareness to repeat use' },
-      { label: 'Touchpoints mapped', value: '12', context: 'Online & retail interactions' },
+  },
+  {
+    id: 'edufuture-ai-prototype',
+    title: 'EDUFUTURE: AI-Assisted Educational Web Prototype',
+    category: 'self-study',
+    categoryLabel: 'EdTech & AI Prototyping',
+    period: 'ICIA 2025 Finalist',
+    focus: 'User-Centered Design',
+    recognition: 'Onsite Finalist — ICIA 2025 (HCMC)',
+    summary:
+      'An AI-integrated educational web prototype designed to support personalized learning experiences, selected as an onsite finalist at the International Creativity and Innovation Award (ICIA) 2025 in Ho Chi Minh City.',
+    image: '/assets/aistudio/ICIA_6dc8b9b4.jpg',
+    imageAlt:
+      'Đỗ Ngọc Duy Anh and the EDUFUTURE team at the International Creativity and Innovation Award (ICIA) 2025 onsite finals in Ho Chi Minh City',
+    sections: [
+      {
+        index: '01.',
+        heading: 'User Need & Context',
+        body: 'Students often struggle with one-size-fits-all study materials and lack accessible, interactive tools tailored to their individual learning pace.',
+      },
+      {
+        index: '02.',
+        heading: 'Solution & Prototyping',
+        body: 'Designed and built EDUFUTURE, an AI-assisted educational website prototype focused on intuitive user flow and interactive learning support.',
+      },
+      {
+        index: '03.',
+        heading: 'Marketing & UX Relevance',
+        body: 'Applied human-centered design principles to map student pain points into practical digital touchpoints, bridging technology with real user needs.',
+      },
+      {
+        index: '04.',
+        heading: 'Outcome & Recognition',
+        body: 'Selected as an Onsite Finalist at the International Creativity and Innovation Award (ICIA) 2025 in Ho Chi Minh City (April 2025), presenting the live prototype to an international judging panel.',
+      },
     ],
-    skillsApplied: ['Teamwork', 'Critical Thinking', 'Communication'],
   },
 ];
 
@@ -231,10 +272,41 @@ export const READING_NOTES: ReadingNote[] = [
   },
 ];
 
-export const EDUCATION = {
-  school: 'FPT University',
-  major: 'Major: Marketing',
-} as const;
+export interface EducationItem {
+  id: string;
+  school: string;
+  degree?: string;
+  periodAndLocation: string;
+  highlightTitle?: string;
+  description: string;
+  tags?: string[];
+}
+
+export const EDUCATION_ITEMS: EducationItem[] = [
+  {
+    id: 'fpt-university',
+    school: 'FPT University',
+    degree: 'Bachelor of Digital Marketing',
+    periodAndLocation: '2025 – 2029 (Expected) · Hanoi, Vietnam',
+    description:
+      'Focusing on Marketing Research, Consumer Insights, and Quantitative Analysis. Completed foundational coursework in Artificial Intelligence (Python & C/C++ programming) before transitioning to Digital Marketing — combining structured analytical thinking with consumer behavior studies.',
+    tags: [
+      'Marketing Research',
+      'Consumer Behavior',
+      'Python & C/C++',
+      'AI Foundations (Coursera)',
+    ],
+  },
+  {
+    id: 'fpt-high-school',
+    school: 'FPT High School',
+    periodAndLocation: '2022 – 2025 · Vietnam',
+    highlightTitle:
+      'Finalist — International Creativity and Innovation Award (ICIA) 2025',
+    description:
+      'Co-developed EDUFUTURE, an AI-assisted educational web prototype presented at the onsite finals in Ho Chi Minh City.',
+  },
+];
 
 export const INQUIRY_TYPES = [
   'Internship Opportunity',

@@ -83,16 +83,6 @@ export function ContactSection({ copiedEmail, onCopyEmail }: ContactSectionProps
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Direct Contact & Quick Email Copy */}
           <div className="lg:col-span-5 space-y-8">
-            <div>
-              <p className="text-xs font-medium text-[#52525B]">Contact</p>
-              <h2 className="mt-2 font-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-[#09090B]">
-                Open to conversations, learning, and collaboration
-              </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-[#52525B]">
-                {PROFILE.availability}
-              </p>
-            </div>
-
             {/* One-Click Copy Email Block */}
             <div className="p-6 bg-white border border-[#E4E4E7] rounded-2xl space-y-4">
               <div className="space-y-1">
@@ -131,12 +121,6 @@ export function ContactSection({ copiedEmail, onCopyEmail }: ContactSectionProps
                   <span>Open mail app</span>
                 </a>
               </div>
-
-              <p aria-live="polite" className="text-xs text-[#71717A]">
-                {copiedEmail
-                  ? 'Email address copied to your clipboard — ready to paste.'
-                  : 'I typically respond within 24 hours to internship and collaboration inquiries.'}
-              </p>
             </div>
           </div>
 

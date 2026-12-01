@@ -21,11 +21,11 @@ export function Footer() {
           <a href="#gioi-thieu" className="hover:text-[#09090B] transition-colors">
             About
           </a>
-          <a href="#reading-notes" className="hover:text-[#09090B] transition-colors">
-            Reading Notes
-          </a>
           <a href="#du-an" className="hover:text-[#09090B] transition-colors">
             Projects
+          </a>
+          <a href="#reading-notes" className="hover:text-[#09090B] transition-colors">
+            Reading Notes
           </a>
           <a href="#hanh-trinh" className="hover:text-[#09090B] transition-colors">
             Education

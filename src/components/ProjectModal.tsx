@@ -53,42 +53,43 @@ export function ProjectModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] bg-white rounded-2xl border border-[#E4E4E7] flex flex-col overflow-hidden"
+        className="relative w-full max-w-3xl max-h-[90vh] bg-white rounded-2xl border border-[#E4E4E7] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Modal Header */}
         <div className="flex items-center justify-between gap-4 px-6 sm:px-8 py-4 border-b border-[#E4E4E7] bg-white shrink-0">
-          <div className="flex items-center gap-2 text-xs text-[#71717A]">
-            <span className="font-mono tabular-nums text-[#09090B] font-medium">
-              0{currentIndex + 1} / 0{PROJECTS.length}
-            </span>
-            <span aria-hidden="true">·</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#71717A]">
             <span className="text-[#1D4ED8] font-medium">{project.categoryLabel}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums">{project.period}</span>
+            <span>{project.period}</span>
+            <span aria-hidden="true">·</span>
+            <span>{project.focus}</span>
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-[#E4E4E7] text-[#09090B] transition-colors duration-150 hover:bg-[#FAFAFA] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-[#E4E4E7] text-[#09090B] shrink-0 transition-colors duration-150 hover:bg-[#FAFAFA] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Scrollable Editorial Body */}
-        <div className="overflow-y-auto px-6 sm:px-8 py-7 space-y-8">
-          <div>
+        <div className="overflow-y-auto px-6 sm:px-8 py-7 sm:py-8 space-y-8">
+          <div className="space-y-3">
             <h2
               id="project-modal-title"
-              className="font-editorial text-2xl sm:text-3xl font-semibold tracking-tight text-[#09090B]"
+              className="font-editorial text-2xl sm:text-3xl font-semibold leading-snug tracking-tight text-[#09090B]"
             >
               {project.title}
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#52525B]">
+            <p className="text-[15px] leading-relaxed text-[#52525B]">
               {project.summary}
+            </p>
+            <p className="pt-1 text-xs sm:text-sm font-medium text-[#1D4ED8]">
+              {project.recognition}
             </p>
           </div>
 
@@ -109,75 +110,30 @@ export function ProjectModal({
             )}
           </div>
 
-          {/* Quantified Scope & Highlights */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-5 border-y border-[#E4E4E7]">
-            {project.metrics.map((metric) => (
-              <div key={metric.label} className="space-y-1">
-                <p className="text-xs text-[#71717A]">{metric.label}</p>
-                <p className="font-mono tabular-nums text-xl font-medium text-[#09090B]">
-                  {metric.value}
+          {/* 4 Clear Structured Case Study Sections */}
+          <div className="divide-y divide-[#E4E4E7] border-t border-b border-[#E4E4E7]">
+            {project.sections.map((section) => (
+              <div
+                key={section.index}
+                className="py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 items-start"
+              >
+                <div className="md:col-span-4 flex items-baseline gap-2">
+                  <span className="font-mono tabular-nums text-xs font-medium text-[#1D4ED8]">
+                    {section.index}
+                  </span>
+                  <h3 className="text-sm font-semibold text-[#09090B]">
+                    {section.heading}
+                  </h3>
+                </div>
+                <p className="md:col-span-8 text-sm sm:text-[15px] leading-relaxed text-[#374151]">
+                  {section.body}
                 </p>
-                <p className="text-xs text-[#52525B]">{metric.context}</p>
               </div>
             ))}
           </div>
-
-          {/* Structured Case Study Narrative */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-5">
-              <div>
-                <h3 className="text-xs font-semibold text-[#09090B]">01. Objective</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
-                  {project.objective}
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-[#09090B]">
-                  02. Approach & Thinking
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
-                  {project.approach}
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-5">
-              <div>
-                <h3 className="text-xs font-semibold text-[#09090B]">
-                  03. Role & Contribution
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
-                  {project.roleAndContribution}
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-[#09090B]">
-                  04. Skills Applied
-                </h3>
-                <p className="mt-2 text-sm text-[#1D4ED8] font-medium">
-                  {project.skillsApplied.join(' · ')}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Key Takeaways */}
-          <div className="pt-6 border-t border-[#E4E4E7]">
-            <h3 className="text-xs font-semibold text-[#09090B]">Key Takeaways</h3>
-            <ul className="mt-3 space-y-2.5">
-              {project.keyTakeaways.map((takeaway) => (
-                <li
-                  key={takeaway}
-                  className="text-sm leading-relaxed text-[#52525B] pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-[#A1A1AA]"
-                >
-                  {takeaway}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
-        {/* Sticky Modal Footer Navigation */}
+        {/* Sticky Modal Footer Navigation (when multiple projects exist) */}
         {PROJECTS.length > 1 && (
           <div className="flex items-center justify-between gap-4 px-6 sm:px-8 py-4 border-t border-[#E4E4E7] bg-[#FAFAFA] shrink-0">
             <button
