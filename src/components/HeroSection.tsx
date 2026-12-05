@@ -60,14 +60,14 @@ export function HeroSection() {
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16">
         {/* Editorial Magazine Cover Stage */}
-        <div className="relative flex flex-col items-center md:min-h-[560px] lg:min-h-[610px] justify-end">
+        <div className="relative flex flex-col items-center md:min-h-[575px] lg:min-h-[625px] justify-end">
           {/* Background Cover Typography Layer: Kicker + Cursive Blue "Uncovering" + Giant Black "Consumer Insights." */}
           <div className="relative md:absolute md:inset-x-0 md:top-2 lg:top-4 z-10 flex flex-col items-center select-none pointer-events-none">
             <p className="text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#52525B] text-center mb-6 sm:mb-8 md:mb-9">
               Marketing Research &amp; Consumer Insights
             </p>
 
-            <div className="relative inline-block text-[clamp(2.15rem,7.6vw,6.75rem)] leading-[0.94]">
+            <div className="relative inline-block text-[clamp(1.9rem,6.7vw,5.95rem)] leading-[0.94]">
               {/* Cursive Cobalt Blue "Uncovering" overlapping top-left of "Consumer" with crisp white stroke separation */}
               <span
                 aria-hidden="true"
@@ -83,7 +83,7 @@ export function HeroSection() {
           </div>
 
           {/* Center Foreground Portrait: Cutout Overlapping in Front of "Consumer Insights." */}
-          <div className="relative z-20 -mt-3 sm:-mt-5 md:mt-24 lg:mt-28 w-full max-w-[250px] sm:max-w-[290px] md:max-w-[330px] lg:max-w-[370px] mx-auto">
+          <div className="relative z-20 mt-[3px] sm:-mt-[5px] md:mt-[111px] lg:mt-[127px] w-full max-w-[250px] sm:max-w-[290px] md:max-w-[330px] lg:max-w-[370px] mx-auto">
             {!portraitError ? (
               <div className="relative">
                 <img

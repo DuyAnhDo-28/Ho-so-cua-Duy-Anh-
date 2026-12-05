@@ -67,8 +67,8 @@ export const CORE_SKILLS: CoreSkill[] = [
   {
     id: 'consumer-insights',
     index: '03.',
-    name: 'Consumer Insights',
-    subtitle: 'Sentiment & Behavior Analysis',
+    name: 'Behavioral Mapping',
+    subtitle: 'Sentiment & Trend Analysis',
     position: 'top-right',
     shortSummary: 'Decoding decision drivers, friction points, and sentiment across customer journeys.',
     marketingApplication:
