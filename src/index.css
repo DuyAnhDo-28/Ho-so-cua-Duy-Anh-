@@ -4,6 +4,7 @@
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-script: "Dancing Script", Georgia, cursive;
 }
 
 @layer base {
@@ -23,6 +24,12 @@
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  .hero-script-knockout {
+    font-family: var(--font-script);
+    paint-order: stroke fill;
+    -webkit-text-stroke: 6px #ffffff;
   }
 }
 

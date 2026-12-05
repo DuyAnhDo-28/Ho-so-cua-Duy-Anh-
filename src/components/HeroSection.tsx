@@ -14,30 +14,30 @@ const BUBBLE_MOTION: Record<
   }
 > = {
   'top-left': {
-    desktopPos: 'md:top-[36%] md:left-2 lg:top-[38%] lg:left-6 xl:left-10',
+    desktopPos: 'md:top-[35%] md:left-0 lg:top-[36%] lg:left-4 xl:left-8',
     x: [0, 8, -5, 0],
-    y: [0, -11, 5, 0],
+    y: [0, -10, 5, 0],
     duration: 7.2,
     delay: 0,
   },
   'bottom-left': {
-    desktopPos: 'md:bottom-10 md:left-10 lg:bottom-10 lg:left-24 xl:left-28',
-    x: [0, -7, 10, 0],
-    y: [0, 10, -8, 0],
+    desktopPos: 'md:bottom-6 md:left-8 lg:bottom-8 lg:left-20 xl:left-24',
+    x: [0, -7, 9, 0],
+    y: [0, 9, -7, 0],
     duration: 8.4,
     delay: 0.9,
   },
   'top-right': {
-    desktopPos: 'md:top-[36%] md:right-2 lg:top-[38%] lg:right-6 xl:right-10',
-    x: [0, -10, 6, 0],
-    y: [0, -10, 8, 0],
+    desktopPos: 'md:top-[35%] md:right-0 lg:top-[36%] lg:right-4 xl:right-8',
+    x: [0, -9, 6, 0],
+    y: [0, -9, 7, 0],
     duration: 7.8,
     delay: 0.45,
   },
   'bottom-right': {
-    desktopPos: 'md:bottom-10 md:right-10 lg:bottom-10 lg:right-24 xl:right-28',
-    x: [0, 8, -9, 0],
-    y: [0, 11, -7, 0],
+    desktopPos: 'md:bottom-6 md:right-8 lg:bottom-8 lg:right-20 xl:right-24',
+    x: [0, 8, -8, 0],
+    y: [0, 10, -6, 0],
     duration: 8.8,
     delay: 1.35,
   },
@@ -58,49 +58,32 @@ export function HeroSection() {
       id="gioi-thieu"
       className="bg-white border-b border-[#E4E4E7] overflow-hidden"
     >
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-8 sm:pb-10">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16">
         {/* Editorial Magazine Cover Stage */}
         <div className="relative flex flex-col items-center md:min-h-[560px] lg:min-h-[610px] justify-end">
-          {/* Background Cover Typography Layer: MARKETING RESEARCH & CONSUMER INSIGHTS + Handwritten "My" + Giant Black "Portfolio." */}
+          {/* Background Cover Typography Layer: Kicker + Cursive Blue "Uncovering" + Giant Black "Consumer Insights." */}
           <div className="relative md:absolute md:inset-x-0 md:top-2 lg:top-4 z-10 flex flex-col items-center select-none pointer-events-none">
-            <p className="text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#52525B] text-center mb-1.5 sm:mb-2">
+            <p className="text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#52525B] text-center mb-6 sm:mb-8 md:mb-9">
               Marketing Research &amp; Consumer Insights
             </p>
 
-            <div className="relative inline-flex items-baseline justify-center text-[clamp(3.25rem,12.5vw,10.25rem)] leading-[0.88]">
-              {/* Calligraphic Handwritten "My" (~60% cap height of "P"), tilted -7deg with white knockout over left edge of "P" */}
-              <svg
-                viewBox="0 0 170 112"
-                fill="none"
+            <div className="relative inline-block text-[clamp(2.15rem,7.6vw,6.75rem)] leading-[0.94]">
+              {/* Cursive Cobalt Blue "Uncovering" overlapping top-left of "Consumer" with crisp white stroke separation */}
+              <span
                 aria-hidden="true"
-                className="relative z-20 h-[0.64em] w-auto shrink-0 -mr-[0.22em] -translate-y-[0.14em] -rotate-[7deg] overflow-visible drop-shadow-[0_0_1px_#FFFFFF]"
+                className="hero-script-knockout absolute -top-[0.46em] -left-[0.06em] sm:-top-[0.48em] sm:-left-[0.12em] z-20 -rotate-[6deg] text-[0.52em] font-bold leading-none text-[#1D4ED8] whitespace-nowrap"
               >
-                {/* Crisp white knockout border separating the Cobalt Blue script from the black P stem */}
-                <path
-                  d="M14 88 C26 54, 42 20, 52 14 C46 42, 41 64, 40 74 C52 52, 70 24, 84 14 C78 42, 71 70, 74 82 C77 89, 86 78, 96 62 M102 56 C96 70, 96 80, 104 80 C112 80, 122 66, 130 52 C122 72, 114 94, 104 104 C96 111, 88 108, 94 99 C103 87, 132 72, 160 56"
-                  stroke="#FFFFFF"
-                  strokeWidth="11"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  style={{ paintOrder: 'stroke fill' }}
-                />
-                <path
-                  d="M14 88 C26 54, 42 20, 52 14 C46 42, 41 64, 40 74 C52 52, 70 24, 84 14 C78 42, 71 70, 74 82 C77 89, 86 78, 96 62 M102 56 C96 70, 96 80, 104 80 C112 80, 122 66, 130 52 C122 72, 114 94, 104 104 C96 111, 88 108, 94 99 C103 87, 132 72, 160 56"
-                  stroke="#1D4ED8"
-                  strokeWidth="3.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+                Uncovering
+              </span>
 
-              <h1 className="relative z-10 font-sans font-extrabold tracking-[-0.055em] text-[#09090B]">
-                <span className="sr-only">My </span>Portfolio<span>.</span>
+              <h1 className="relative z-10 font-sans font-extrabold tracking-[-0.048em] text-[#09090B] whitespace-nowrap">
+                <span className="sr-only">Uncovering </span>Consumer Insights<span>.</span>
               </h1>
             </div>
           </div>
 
-          {/* Center Foreground Portrait: Cutout Overlapping the Giant "Portfolio." Behind */}
-          <div className="relative z-20 -mt-5 sm:-mt-8 md:mt-24 lg:mt-28 w-full max-w-[250px] sm:max-w-[290px] md:max-w-[330px] lg:max-w-[370px] mx-auto">
+          {/* Center Foreground Portrait: Cutout Overlapping in Front of "Consumer Insights." */}
+          <div className="relative z-20 -mt-3 sm:-mt-5 md:mt-24 lg:mt-28 w-full max-w-[250px] sm:max-w-[290px] md:max-w-[330px] lg:max-w-[370px] mx-auto">
             {!portraitError ? (
               <div className="relative">
                 <img
@@ -126,7 +109,7 @@ export function HeroSection() {
             )}
           </div>
 
-          {/* 4 Floating Skill Bubbles — Orbiting Cleanly Around Portrait Below "Portfolio." */}
+          {/* 4 Floating Research Capability Circles — Orbiting Symmetrically Around Portrait */}
           <div className="mt-6 w-full max-w-md mx-auto grid grid-cols-2 gap-3.5 sm:gap-4 md:mt-0 md:max-w-none md:block md:absolute md:inset-0 md:pointer-events-none">
             {CORE_SKILLS.map((skill) => {
               const cfg = BUBBLE_MOTION[skill.position];
@@ -159,10 +142,10 @@ export function HeroSection() {
                     type="button"
                     onClick={() => handleBubbleToggle(skill.id)}
                     aria-expanded={isExpanded}
-                    whileHover={prefersReducedMotion ? undefined : { scale: 1.06 }}
+                    whileHover={prefersReducedMotion ? undefined : { scale: 1.05 }}
                     whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                     transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                    className={`group relative w-36 h-36 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full border-[1.5px] flex flex-col items-center justify-center text-center px-3.5 sm:px-4 cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] ${
+                    className={`group relative w-40 h-40 sm:w-44 sm:h-44 lg:w-48 lg:h-48 rounded-full border-[1.5px] flex flex-col items-center justify-center text-center px-4 sm:px-5 cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] ${
                       isExpanded
                         ? 'border-[#1D4ED8]/70 bg-gradient-to-br from-white via-[#EFF6FF] to-[#DBEAFE]/70 shadow-[0_12px_30px_rgba(29,78,216,0.14)]'
                         : 'border-[#CBD5E1] bg-gradient-to-br from-white/95 via-[#FAFAFA]/95 to-[#EFF6FF]/65 backdrop-blur-xs shadow-[0_10px_28px_rgba(9,9,11,0.06)] hover:border-[#64748B] hover:shadow-[0_14px_32px_rgba(9,9,11,0.1)]'
@@ -186,7 +169,7 @@ export function HeroSection() {
                         {skill.shortSummary}
                       </p>
                     ) : (
-                      <p className="relative mt-1 text-[11px] sm:text-xs text-[#52525B]">
+                      <p className="relative mt-1 text-[11px] sm:text-xs leading-snug text-[#52525B]">
                         {skill.subtitle}
                       </p>
                     )}
@@ -194,6 +177,29 @@ export function HeroSection() {
                 </motion.div>
               );
             })}
+          </div>
+        </div>
+
+        {/* Positioning Statement & Dual CTAs Directly Below Portrait Fade-Out */}
+        <div className="mt-5 sm:mt-4 flex flex-col items-center text-center">
+          <p className="max-w-4xl text-sm sm:text-[15px] leading-relaxed text-[#3F3F46]">
+            Marketing undergraduate at FPT University specializing in quantitative consumer
+            behavior, data scraping, and evidence-based market research.
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-[#1D4ED8] rounded-md whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+            >
+              Explore Case Studies
+            </a>
+            <a
+              href="#reading-notes"
+              className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-[#09090B] bg-white border border-[#CBD5E1] rounded-md whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#09090B] hover:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+            >
+              Reading Notes
+            </a>
           </div>
         </div>
       </div>

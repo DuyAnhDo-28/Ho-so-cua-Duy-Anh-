@@ -21,7 +21,7 @@ export function Footer() {
           <a href="#gioi-thieu" className="hover:text-[#09090B] transition-colors">
             About
           </a>
-          <a href="#du-an" className="hover:text-[#09090B] transition-colors">
+          <a href="#projects" className="hover:text-[#09090B] transition-colors">
             Projects
           </a>
           <a href="#reading-notes" className="hover:text-[#09090B] transition-colors">

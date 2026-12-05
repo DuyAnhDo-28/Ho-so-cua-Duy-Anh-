@@ -1,7 +1,7 @@
 export type ProjectCategory = 'all' | 'coursework' | 'research' | 'self-study';
 
 export interface CoreSkill {
-  id: 'critical-thinking' | 'quantitative-mindset' | 'literature-synthesis' | 'self-learning';
+  id: 'quantitative-research' | 'data-extraction' | 'consumer-insights' | 'literature-review';
   index: string;
   name: string;
   subtitle: string;
@@ -43,48 +43,48 @@ export const PROFILE = {
 
 export const CORE_SKILLS: CoreSkill[] = [
   {
-    id: 'critical-thinking',
+    id: 'quantitative-research',
     index: '01.',
-    name: 'Critical Thinking',
-    subtitle: 'Analytical Lens',
+    name: 'Quantitative Research',
+    subtitle: 'Survey Design & Data Logic',
     position: 'top-left',
-    shortSummary: 'Asking focused questions and testing assumptions before drawing conclusions.',
+    shortSummary: 'Structuring unbiased questionnaires, sampling logic, and clean quantitative analysis.',
     marketingApplication:
-      'Evaluating why consumer behaviors emerge rather than relying on surface-level impressions.',
-    practiceNote: 'Cross-checking real consumer responses against initial hypotheses.',
+      'Turning survey datasets into measurable patterns for buyer segmentation and positioning.',
+    practiceNote: 'Validating assumptions with clean response data before drawing conclusions.',
   },
   {
-    id: 'quantitative-mindset',
+    id: 'data-extraction',
     index: '02.',
-    name: 'Quantitative Mindset',
-    subtitle: 'Data & Logic',
+    name: 'Data Extraction',
+    subtitle: 'Python & Web Scraping',
     position: 'bottom-left',
-    shortSummary: 'Interpreting survey numbers, patterns, and logical relationships objectively.',
+    shortSummary: 'Collecting and structuring public market, review, and product datasets with Python.',
     marketingApplication:
-      'Structuring clean questionnaires, categorizing response datasets, and grounding insights in evidence.',
-    practiceNote: 'Letting clear data trends guide conclusions before adding interpretation.',
+      'Automating secondary data gathering to track pricing, feedback trends, and competitor signals.',
+    practiceNote: 'Building clean, reproducible datasets for downstream market analysis.',
   },
   {
-    id: 'literature-synthesis',
+    id: 'consumer-insights',
     index: '03.',
-    name: 'Literature Synthesis',
-    subtitle: 'Structured Reading',
+    name: 'Consumer Insights',
+    subtitle: 'Sentiment & Behavior Analysis',
     position: 'top-right',
-    shortSummary: 'Distilling academic readings, market reports, and case studies into clear frameworks.',
+    shortSummary: 'Decoding decision drivers, friction points, and sentiment across customer journeys.',
     marketingApplication:
-      'Connecting consumer psychology theories with practical brand positioning and journey mapping.',
-    practiceNote: 'Organizing key takeaways systematically to build reusable research notes.',
+      'Translating behavioral observations and review sentiment into actionable brand recommendations.',
+    practiceNote: 'Connecting what consumers say with how they actually evaluate choices.',
   },
   {
-    id: 'self-learning',
+    id: 'literature-review',
     index: '04.',
-    name: 'Self-Learning',
-    subtitle: 'Active Growth',
+    name: 'Literature Review',
+    subtitle: 'Structured Synthesis',
     position: 'bottom-right',
-    shortSummary: 'Exploring new resources proactively, practicing consistently, and learning from feedback.',
+    shortSummary: 'Distilling academic journals, consumer psychology papers, and market reports into frameworks.',
     marketingApplication:
-      'Maintaining weekly research notes while building fluency in foundational survey and analysis tools.',
-    practiceNote: 'Turning every classroom concept into a small hands-on exercise.',
+      'Grounding research hypotheses in empirical marketing science and behavioral economics.',
+    practiceNote: 'Maintaining structured, reusable reading notes across core marketing studies.',
   },
 ];
 

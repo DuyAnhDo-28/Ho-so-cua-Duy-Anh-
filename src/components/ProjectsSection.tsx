@@ -10,7 +10,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
-    <section id="du-an" className="bg-[#FAFAFA] border-b border-[#E4E4E7]">
+    <section id="projects" className="bg-[#FAFAFA] border-b border-[#E4E4E7]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
         {/* Section Header */}
         <div className="pb-8 border-b border-[#E4E4E7]">

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Check, Copy, Mail, RotateCcw, Send } from 'lucide-react';
-import { INQUIRY_TYPES, PROFILE } from '../data/portfolioData';
+import { PROFILE } from '../data/portfolioData';
 
 interface ContactSectionProps {
   copiedEmail: boolean;
@@ -10,7 +10,6 @@ interface ContactSectionProps {
 interface FormState {
   name: string;
   email: string;
-  inquiryType: (typeof INQUIRY_TYPES)[number];
   message: string;
 }
 
@@ -23,7 +22,6 @@ interface FormErrors {
 const INITIAL_FORM: FormState = {
   name: '',
   email: '',
-  inquiryType: INQUIRY_TYPES[0],
   message: '',
 };
 
@@ -137,11 +135,7 @@ export function ContactSection({ copiedEmail, onCopyEmail }: ContactSectionProps
                     Thank you, {submittedRecord.name}, for reaching out
                   </h3>
                   <p className="text-sm leading-relaxed text-[#52525B]">
-                    Your inquiry regarding{' '}
-                    <span className="font-medium text-[#09090B]">
-                      {submittedRecord.inquiryType}
-                    </span>{' '}
-                    has been recorded. I will get back to you soon at{' '}
+                    Your message has been recorded. I will get back to you soon at{' '}
                     <span className="font-mono text-xs text-[#09090B]">
                       {submittedRecord.email}
                     </span>
@@ -231,39 +225,6 @@ export function ContactSection({ copiedEmail, onCopyEmail }: ContactSectionProps
                         {errors.email}
                       </p>
                     )}
-                  </div>
-                </div>
-
-                {/* Inquiry Type Segmented Selector */}
-                <div>
-                  <span className="block text-xs font-medium text-[#27272A]">
-                    Purpose of inquiry
-                  </span>
-                  <div
-                    role="group"
-                    aria-label="Select purpose of inquiry"
-                    className="mt-2 flex flex-wrap gap-2"
-                  >
-                    {INQUIRY_TYPES.map((type) => {
-                      const isSelected = form.inquiryType === type;
-                      return (
-                        <button
-                          key={type}
-                          type="button"
-                          onClick={() =>
-                            setForm((prev) => ({ ...prev, inquiryType: type }))
-                          }
-                          aria-pressed={isSelected}
-                          className={`px-3.5 py-2 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
-                            isSelected
-                              ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
-                              : 'bg-white text-[#52525B] border-[#E4E4E7] hover:border-[#A1A1AA] hover:text-[#09090B]'
-                          }`}
-                        >
-                          {type}
-                        </button>
-                      );
-                    })}
                   </div>
                 </div>
 
