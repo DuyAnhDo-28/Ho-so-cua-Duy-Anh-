@@ -1,0 +1,238 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Reusable Hardened Primitives
+    // -------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Strict Single-Owner Admin Check (Verified Google Email Required)
+    function isOwnerAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'dongocduyanh.ai@gmail.com';
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidSection(sec) {
+      return sec is map
+        && sec.keys().hasAll(['index', 'heading', 'body'])
+        && sec.keys().hasOnly(['index', 'heading', 'body'])
+        && isValidString(sec.index, 1, 10)
+        && isValidString(sec.heading, 2, 100)
+        && isValidString(sec.body, 2, 2000);
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints (Anti-Update-Gap)
+    // -------------------------------------------------------------------------
+    function isValidProject(data) {
+      return data is map
+        && data.keys().hasAll([
+          'title',
+          'summary',
+          'recognition',
+          'tags',
+          'image',
+          'imageAlt',
+          'sections',
+          'isPublished',
+          'sortOrder',
+          'authorUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title',
+          'summary',
+          'recognition',
+          'tags',
+          'image',
+          'imageAlt',
+          'sections',
+          'isPublished',
+          'sortOrder',
+          'authorUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidString(data.title, 2, 200)
+        && isValidString(data.summary, 5, 800)
+        && isValidString(data.recognition, 2, 160)
+        && data.tags is list
+        && data.tags.size() <= 8
+        && (data.tags.size() == 0 || isValidString(data.tags[0], 1, 60))
+        && isValidString(data.image, 0, 600)
+        && isValidString(data.imageAlt, 0, 240)
+        && data.sections is list
+        && data.sections.size() == 4
+        && isValidSection(data.sections[0])
+        && isValidSection(data.sections[1])
+        && isValidSection(data.sections[2])
+        && isValidSection(data.sections[3])
+        && data.isPublished is bool
+        && data.sortOrder is number
+        && data.sortOrder >= 0
+        && data.sortOrder <= 100000
+        && isValidId(data.authorUid)
+        && data.authorUid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReadingNote(data) {
+      return data is map
+        && data.keys().hasAll([
+          'type',
+          'year',
+          'author',
+          'category',
+          'title',
+          'coreThesis',
+          'keyTakeaways',
+          'appliedMarketingLens',
+          'isPublished',
+          'sortOrder',
+          'authorUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'type',
+          'year',
+          'author',
+          'category',
+          'title',
+          'coreThesis',
+          'keyTakeaways',
+          'appliedMarketingLens',
+          'isPublished',
+          'sortOrder',
+          'authorUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.type in ['Book', 'Research Paper']
+        && isValidString(data.year, 4, 12)
+        && data.year.matches('^[0-9]{4}(-[0-9]{4})?$')
+        && isValidString(data.author, 2, 160)
+        && isValidString(data.category, 2, 100)
+        && isValidString(data.title, 2, 220)
+        && isValidString(data.coreThesis, 5, 1000)
+        && data.keyTakeaways is list
+        && data.keyTakeaways.size() >= 1
+        && data.keyTakeaways.size() <= 12
+        && isValidString(data.keyTakeaways[0], 2, 500)
+        && isValidString(data.appliedMarketingLens, 5, 1000)
+        && data.isPublished is bool
+        && data.sortOrder is number
+        && data.sortOrder >= 0
+        && data.sortOrder <= 100000
+        && isValidId(data.authorUid)
+        && data.authorUid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /projects/{projectId}
+    // -------------------------------------------------------------------------
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId)
+        && (existing().isPublished == true || isOwnerAdmin());
+
+      allow list: if existing().isPublished == true || isOwnerAdmin();
+
+      allow create: if isOwnerAdmin()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwnerAdmin()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'summary',
+          'recognition',
+          'tags',
+          'image',
+          'imageAlt',
+          'sections',
+          'isPublished',
+          'sortOrder',
+          'updatedAt'
+        ]);
+
+      allow delete: if isOwnerAdmin() && isValidId(projectId);
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /readingNotes/{noteId}
+    // -------------------------------------------------------------------------
+    match /readingNotes/{noteId} {
+      allow get: if isValidId(noteId)
+        && (existing().isPublished == true || isOwnerAdmin());
+
+      allow list: if existing().isPublished == true || isOwnerAdmin();
+
+      allow create: if isOwnerAdmin()
+        && isValidId(noteId)
+        && isValidReadingNote(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwnerAdmin()
+        && isValidId(noteId)
+        && isValidReadingNote(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'type',
+          'year',
+          'author',
+          'category',
+          'title',
+          'coreThesis',
+          'keyTakeaways',
+          'appliedMarketingLens',
+          'isPublished',
+          'sortOrder',
+          'updatedAt'
+        ]);
+
+      allow delete: if isOwnerAdmin() && isValidId(noteId);
+    }
+  }
+}

@@ -47,10 +47,10 @@ export function Navbar() {
         {/* Zone 3: 1 primary action + mobile menu button */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#lien-he"
+            href="#reading-notes"
             className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] rounded-md whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
           >
-            Get in Touch
+            Explore Notes
           </a>
           <button
             type="button"
@@ -84,11 +84,11 @@ export function Navbar() {
             ))}
             <div className="pt-3 mt-2 border-t border-[#E4E4E7]">
               <a
-                href="#lien-he"
+                href="#reading-notes"
                 onClick={handleLinkClick}
                 className="inline-flex w-full items-center justify-center px-4 py-2.5 text-sm font-medium text-white bg-[#1D4ED8] rounded-md hover:bg-[#1E40AF] transition-colors duration-150"
               >
-                Get in Touch
+                Explore Notes
               </a>
             </div>
           </nav>

@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A published portfolio research project or case study with four structured modal sections.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200,
+          "description": "Main editorial title of the project."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800,
+          "description": "Concise card summary paragraph."
+        },
+        "recognition": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Key outcome or recognition displayed at the bottom-left of the card."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 8 short metadata tags displayed cleanly above the card or in the modal header."
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Optional local asset path or HTTPS image URL for the card thumbnail."
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Descriptive alternative text for the project image."
+        },
+        "sections": {
+          "type": "array",
+          "description": "Exactly 4 structured case study sections (index, heading, body)."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the project is publicly visible to portfolio visitors."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Numeric ordering key for deterministic display."
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner who created the entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "recognition",
+        "tags",
+        "image",
+        "imageAlt",
+        "sections",
+        "isPublished",
+        "sortOrder",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReadingNote": {
+      "title": "ReadingNote",
+      "description": "A structured summary of a marketing book or academic research paper.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["Book", "Research Paper"],
+          "description": "Publication format."
+        },
+        "year": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^[0-9]{4}(-[0-9]{4})?$",
+          "description": "Year read or published."
+        },
+        "author": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Author name(s) or publication source."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Research discipline or topic category."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 220,
+          "description": "Book or research paper title."
+        },
+        "coreThesis": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000,
+          "description": "Central thesis summary."
+        },
+        "keyTakeaways": {
+          "type": "array",
+          "description": "1 to 12 bullet takeaways."
+        },
+        "appliedMarketingLens": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000,
+          "description": "Practical marketing research application."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the reading note is publicly visible."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Numeric ordering key for deterministic display."
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner who created the entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "type",
+        "year",
+        "author",
+        "category",
+        "title",
+        "coreThesis",
+        "keyTakeaways",
+        "appliedMarketingLens",
+        "isPublished",
+        "sortOrder",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Publicly readable, owner-only writable portfolio case studies and research projects."
+    },
+    "/readingNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/ReadingNote" },
+      "description": "Publicly readable, owner-only writable book and research paper reading notes."
+    }
+  }
+}

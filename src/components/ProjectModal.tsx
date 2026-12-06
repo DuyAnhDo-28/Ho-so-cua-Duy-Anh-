@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
-import { PROJECTS, type ProjectItem } from '../data/portfolioData';
+import type { ProjectItem } from '../data/portfolioData';
 
 interface ProjectModalProps {
+  projects: ProjectItem[];
   project: ProjectItem | null;
   onClose: () => void;
   onSelectProject: (project: ProjectItem) => void;
 }
 
 export function ProjectModal({
+  projects,
   project,
   onClose,
   onSelectProject,
@@ -40,9 +42,19 @@ export function ProjectModal({
 
   if (!project) return null;
 
-  const currentIndex = PROJECTS.findIndex((item) => item.id === project.id);
-  const prevProject = PROJECTS[(currentIndex - 1 + PROJECTS.length) % PROJECTS.length];
-  const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
+  const currentIndex = Math.max(
+    0,
+    projects.findIndex((item) => item.id === project.id)
+  );
+  const prevProject = projects[(currentIndex - 1 + projects.length) % projects.length];
+  const nextProject = projects[(currentIndex + 1) % projects.length];
+
+  const headerTags =
+    project.cardMetadata && project.cardMetadata.length > 0
+      ? project.cardMetadata
+      : [project.categoryLabel, project.period, project.focus].filter(Boolean);
+
+  const hasImage = Boolean(project.image && !imageFailed);
 
   return (
     <div
@@ -59,11 +71,14 @@ export function ProjectModal({
         {/* Sticky Modal Header */}
         <div className="flex items-center justify-between gap-4 px-6 sm:px-8 py-4 border-b border-[#E4E4E7] bg-white shrink-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#71717A]">
-            <span className="text-[#1D4ED8] font-medium">{project.categoryLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span>{project.period}</span>
-            <span aria-hidden="true">·</span>
-            <span>{project.focus}</span>
+            {headerTags.map((tag, idx) => (
+              <span key={`${tag}-${idx}`} className="inline-flex items-center gap-x-2">
+                {idx > 0 && <span aria-hidden="true">·</span>}
+                <span className={idx === 0 ? 'text-[#1D4ED8] font-medium' : undefined}>
+                  {tag}
+                </span>
+              </span>
+            ))}
           </div>
 
           <button
@@ -94,8 +109,8 @@ export function ProjectModal({
           </div>
 
           {/* Editorial Visual Plate */}
-          <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#F4F4F5]">
-            {!imageFailed ? (
+          {hasImage && (
+            <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#F4F4F5]">
               <img
                 src={project.image}
                 alt={project.imageAlt}
@@ -103,12 +118,8 @@ export function ProjectModal({
                 onError={() => setImageFailed(true)}
                 className="w-full h-full object-cover"
               />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-[#FAFAFA] text-sm text-[#52525B]">
-                {project.focus}
-              </div>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* 4 Clear Structured Case Study Sections */}
           <div className="divide-y divide-[#E4E4E7] border-t border-b border-[#E4E4E7]">
@@ -134,7 +145,7 @@ export function ProjectModal({
         </div>
 
         {/* Sticky Modal Footer Navigation (when multiple projects exist) */}
-        {PROJECTS.length > 1 && (
+        {projects.length > 1 && (
           <div className="flex items-center justify-between gap-4 px-6 sm:px-8 py-4 border-t border-[#E4E4E7] bg-[#FAFAFA] shrink-0">
             <button
               type="button"

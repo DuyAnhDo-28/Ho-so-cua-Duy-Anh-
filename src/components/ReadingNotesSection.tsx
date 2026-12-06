@@ -1,22 +1,55 @@
-import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ChevronDown, Pencil, Trash2 } from 'lucide-react';
 import {
-  READING_NOTES,
   READING_NOTE_FILTERS,
-  type ReadingNoteType,
-} from '../data/portfolioData';
+  type ReadingNote,
+  type ReadingNoteFilter,
+} from '../data/readingNotes';
 
-export function ReadingNotesSection() {
-  const [activeFilter, setActiveFilter] = useState<ReadingNoteType>('all');
-  const [expandedId, setExpandedId] = useState<string | null>(READING_NOTES[0]?.id ?? null);
+interface ReadingNotesSectionProps {
+  readingNotes: ReadingNote[];
+  isAdmin?: boolean;
+  onEditNote?: (note: ReadingNote) => void;
+  onDeleteNote?: (noteId: string) => Promise<void>;
+}
+
+export function ReadingNotesSection({
+  readingNotes,
+  isAdmin = false,
+  onEditNote,
+  onDeleteNote,
+}: ReadingNotesSectionProps) {
+  const [activeFilter, setActiveFilter] = useState<ReadingNoteFilter>('All');
+  const [expandedId, setExpandedId] = useState<string | null>(
+    readingNotes[0]?.id ?? null
+  );
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (expandedId && !readingNotes.some((n) => n.id === expandedId)) {
+      setExpandedId(readingNotes[0]?.id ?? null);
+    }
+  }, [expandedId, readingNotes]);
 
   const filteredNotes =
-    activeFilter === 'all'
-      ? READING_NOTES
-      : READING_NOTES.filter((note) => note.type === activeFilter);
+    activeFilter === 'All'
+      ? readingNotes
+      : readingNotes.filter((note) => note.type === activeFilter);
 
   const handleToggle = (id: string) => {
     setExpandedId((current) => (current === id ? null : id));
+  };
+
+  const handleConfirmDelete = async (noteId: string) => {
+    if (!onDeleteNote) return;
+    setDeletingId(noteId);
+    try {
+      await onDeleteNote(noteId);
+      setConfirmDeleteId(null);
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   return (
@@ -63,58 +96,109 @@ export function ReadingNotesSection() {
         <div className="divide-y divide-[#E4E4E7] border-b border-[#E4E4E7]">
           {filteredNotes.map((note) => {
             const isOpen = expandedId === note.id;
+            const isConfirming = confirmDeleteId === note.id;
+            const displayIndex = `${String(
+              readingNotes.findIndex((item) => item.id === note.id) + 1
+            ).padStart(2, '0')}.`;
 
             return (
               <article key={note.id} className="py-6 sm:py-7">
-                <button
-                  type="button"
-                  onClick={() => handleToggle(note.id)}
-                  aria-expanded={isOpen}
-                  aria-controls={`reading-note-panel-${note.id}`}
-                  className="group w-full text-left grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-start cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"
-                >
-                  {/* Left Metadata Column */}
-                  <div className="md:col-span-4 flex flex-wrap md:flex-col items-baseline gap-x-2 gap-y-1">
-                    <div className="flex items-center gap-2 text-xs">
-                      <span className="font-mono tabular-nums font-medium text-[#1D4ED8]">
-                        {note.index}
-                      </span>
-                      <span className="font-medium text-[#09090B]">{note.typeLabel}</span>
-                      <span aria-hidden="true" className="text-[#A1A1AA]">
-                        ·
-                      </span>
-                      <span className="font-mono tabular-nums text-[#71717A]">
-                        {note.yearRead}
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#52525B] md:mt-1">
-                      {note.author} <span aria-hidden="true">·</span> {note.topic}
-                    </p>
-                  </div>
-
-                  {/* Right Title, Thesis & Expand Affordance */}
-                  <div className="md:col-span-8 flex items-start justify-between gap-4">
-                    <div className="space-y-2">
-                      <h3 className="font-editorial text-xl sm:text-2xl font-semibold leading-snug tracking-tight text-[#09090B] transition-colors duration-150 group-hover:text-[#1D4ED8]">
-                        {note.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-[#52525B] max-w-[68ch]">
-                        {note.thesis}
+                <div className="flex items-start gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleToggle(note.id)}
+                    aria-expanded={isOpen}
+                    aria-controls={`reading-note-panel-${note.id}`}
+                    className="group flex-1 text-left grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-start cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"
+                  >
+                    {/* Left Metadata Column */}
+                    <div className="md:col-span-4 flex flex-wrap md:flex-col items-baseline gap-x-2 gap-y-1">
+                      <div className="flex items-center gap-2 text-xs">
+                        <span className="font-mono tabular-nums font-medium text-[#1D4ED8]">
+                          {displayIndex}
+                        </span>
+                        <span className="font-medium text-[#09090B]">{note.type}</span>
+                        <span aria-hidden="true" className="text-[#A1A1AA]">
+                          ·
+                        </span>
+                        <span className="font-mono tabular-nums text-[#71717A]">
+                          {note.year}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#52525B] md:mt-1">
+                        {note.author} <span aria-hidden="true">·</span> {note.category}
                       </p>
                     </div>
 
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#E4E4E7] text-[#52525B] shrink-0 transition-colors duration-150 group-hover:border-[#1D4ED8]/45 group-hover:text-[#1D4ED8]"
-                    >
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-[#1D4ED8]' : ''
-                        }`}
-                      />
-                    </span>
-                  </div>
-                </button>
+                    {/* Right Title, Thesis & Expand Affordance */}
+                    <div className="md:col-span-8 flex items-start justify-between gap-4">
+                      <div className="space-y-2">
+                        <h3 className="font-editorial text-xl sm:text-2xl font-semibold leading-snug tracking-tight text-[#09090B] transition-colors duration-150 group-hover:text-[#1D4ED8]">
+                          {note.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-[#52525B] max-w-[68ch]">
+                          {note.coreThesis}
+                        </p>
+                      </div>
+
+                      <span
+                        aria-hidden="true"
+                        className="mt-1 inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#E4E4E7] text-[#52525B] shrink-0 transition-colors duration-150 group-hover:border-[#1D4ED8]/45 group-hover:text-[#1D4ED8]"
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            isOpen ? 'rotate-180 text-[#1D4ED8]' : ''
+                          }`}
+                        />
+                      </span>
+                    </div>
+                  </button>
+
+                  {/* Owner-only Edit / Delete Controls */}
+                  {isAdmin && (
+                    <div className="mt-1 flex items-center gap-1 shrink-0">
+                      {isConfirming ? (
+                        <div className="flex items-center gap-1 bg-white border border-[#E4E4E7] rounded-md p-0.5">
+                          <button
+                            type="button"
+                            disabled={deletingId === note.id}
+                            onClick={() => void handleConfirmDelete(note.id)}
+                            className="px-2 py-1 text-xs font-medium text-white bg-[#DC2626] rounded hover:bg-[#B91C1C] disabled:opacity-60 transition-colors cursor-pointer"
+                          >
+                            {deletingId === note.id ? '...' : 'Delete'}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={deletingId === note.id}
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="px-1.5 py-1 text-xs text-[#52525B] hover:text-[#09090B] cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => onEditNote?.(note)}
+                            aria-label={`Edit ${note.title}`}
+                            className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#E4E4E7] text-[#52525B] hover:text-[#1D4ED8] hover:border-[#1D4ED8]/45 hover:bg-[#EFF6FF] transition-colors cursor-pointer"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(note.id)}
+                            aria-label={`Delete ${note.title}`}
+                            className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#E4E4E7] text-[#52525B] hover:text-[#DC2626] hover:border-[#FECACA] hover:bg-[#FEF2F2] transition-colors cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
 
                 {/* Expandable Structured Summary */}
                 {isOpen && (
@@ -128,7 +212,7 @@ export function ReadingNotesSection() {
                           Key Takeaways
                         </h4>
                         <ul className="mt-2.5 space-y-2">
-                          {note.takeaways.map((point) => (
+                          {note.keyTakeaways.map((point) => (
                             <li
                               key={point}
                               className="text-sm leading-relaxed text-[#52525B] pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-[#A1A1AA]"
@@ -144,7 +228,7 @@ export function ReadingNotesSection() {
                           Applied Marketing Lens
                         </h4>
                         <p className="mt-1.5 text-sm leading-relaxed text-[#27272A]">
-                          {note.marketingLens}
+                          {note.appliedMarketingLens}
                         </p>
                       </div>
                     </div>
@@ -161,7 +245,7 @@ export function ReadingNotesSection() {
             <p className="text-sm text-[#52525B]">No notes in this format yet.</p>
             <button
               type="button"
-              onClick={() => setActiveFilter('all')}
+              onClick={() => setActiveFilter('All')}
               className="mt-3 text-sm font-medium text-[#1D4ED8] hover:underline cursor-pointer"
             >
               Show all reading notes

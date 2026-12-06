@@ -1,7 +1,11 @@
 import { ArrowUp } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
-export function Footer() {
+interface FooterProps {
+  onTriggerOwnerLogin?: () => void;
+}
+
+export function Footer({ onTriggerOwnerLogin }: FooterProps) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -10,11 +14,13 @@ export function Footer() {
     <footer className="bg-white border-t border-[#E4E4E7]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-xs text-[#71717A]">
-          <span className="font-editorial text-sm font-semibold text-[#09090B]">
-            {PROFILE.fullName}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>© 2026 Personal Portfolio</span>
+          <button
+            type="button"
+            onClick={onTriggerOwnerLogin}
+            className="text-left text-xs text-[#71717A] hover:text-[#52525B] transition-colors cursor-default select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+          >
+            © 2026 <span className="font-editorial text-sm font-semibold text-[#09090B]">{PROFILE.fullName}</span>
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-[#52525B]">

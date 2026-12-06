@@ -1,19 +1,49 @@
 import { useEffect, useRef, useState } from 'react';
+import {
+  AdminPublishingDrawer,
+  type AdminDrawerMode,
+} from './components/AdminPublishingDrawer';
 import { ContactSection } from './components/ContactSection';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { JourneySection } from './components/JourneySection';
 import { Navbar } from './components/Navbar';
+import { OwnerLoginModal } from './components/OwnerLoginModal';
+import { OwnerModeBar } from './components/OwnerModeBar';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ReadingNotesSection } from './components/ReadingNotesSection';
 import { PROFILE, type ProjectItem } from './data/portfolioData';
+import { usePortfolioStore } from './hooks/usePortfolioStore';
 import { copyTextToClipboard } from './utils/clipboard';
 
-export default function App() {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+function PortfolioApp() {
+  const {
+    isAdmin,
+    authBusy,
+    authError,
+    clearAuthError,
+    projects,
+    readingNotes,
+    signInAsOwner,
+    signOutOwner,
+    saveProject,
+    deleteProject,
+    saveReadingNote,
+    deleteReadingNote,
+  } = usePortfolioStore();
+
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const [drawerMode, setDrawerMode] = useState<AdminDrawerMode>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
+
+  const selectedProject: ProjectItem | null =
+    selectedProjectId !== null
+      ? projects.find((item) => item.id === selectedProjectId) ?? null
+      : null;
 
   useEffect(() => {
     return () => {
@@ -22,6 +52,26 @@ export default function App() {
       }
     };
   }, []);
+
+  // Discreet keyboard shortcut: Ctrl + Shift + A (or Cmd + Shift + A on macOS)
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (
+        (event.ctrlKey || event.metaKey) &&
+        event.shiftKey &&
+        event.key.toLowerCase() === 'a'
+      ) {
+        event.preventDefault();
+        if (!isAdmin) {
+          clearAuthError();
+          setLoginModalOpen(true);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [clearAuthError, isAdmin]);
 
   const handleCopyEmail = async () => {
     const ok = await copyTextToClipboard(PROFILE.email);
@@ -36,25 +86,83 @@ export default function App() {
     }, 2600);
   };
 
+  const handleTriggerOwnerLogin = () => {
+    if (isAdmin) return;
+    clearAuthError();
+    setLoginModalOpen(true);
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#09090B]">
+    <div
+      className={`min-h-screen flex flex-col bg-[#FAFAFA] text-[#09090B] ${
+        isAdmin ? 'pb-20' : ''
+      }`}
+    >
       <Navbar />
 
       <main className="flex-1">
         <HeroSection />
-        <ProjectsSection onSelectProject={setSelectedProject} />
-        <ReadingNotesSection />
+        <ProjectsSection
+          projects={projects}
+          onSelectProject={(project) => setSelectedProjectId(project.id)}
+          isAdmin={isAdmin}
+          onEditProject={(project) => setDrawerMode({ kind: 'project', editing: project })}
+          onDeleteProject={deleteProject}
+        />
+        <ReadingNotesSection
+          readingNotes={readingNotes}
+          isAdmin={isAdmin}
+          onEditNote={(note) => setDrawerMode({ kind: 'reading-note', editing: note })}
+          onDeleteNote={deleteReadingNote}
+        />
         <JourneySection />
         <ContactSection copiedEmail={copiedEmail} onCopyEmail={handleCopyEmail} />
       </main>
 
-      <Footer />
+      <Footer onTriggerOwnerLogin={handleTriggerOwnerLogin} />
 
       <ProjectModal
+        projects={projects}
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onSelectProject={setSelectedProject}
+        onClose={() => setSelectedProjectId(null)}
+        onSelectProject={(project) => setSelectedProjectId(project.id)}
       />
+
+      <OwnerLoginModal
+        open={loginModalOpen}
+        busy={authBusy}
+        error={authError}
+        onClose={() => setLoginModalOpen(false)}
+        onSignIn={signInAsOwner}
+      />
+
+      {isAdmin && (
+        <>
+          <OwnerModeBar
+            onNewProject={() => setDrawerMode({ kind: 'project' })}
+            onNewReadingNote={() => setDrawerMode({ kind: 'reading-note' })}
+            onSignOut={() => {
+              setDrawerMode(null);
+              void signOutOwner();
+            }}
+          />
+
+          <AdminPublishingDrawer
+            mode={drawerMode}
+            onClose={() => setDrawerMode(null)}
+            onSaveProject={saveProject}
+            onSaveReadingNote={saveReadingNote}
+          />
+        </>
+      )}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <PortfolioApp />
+    </ErrorBoundary>
   );
 }
