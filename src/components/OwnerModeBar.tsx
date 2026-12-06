@@ -1,14 +1,18 @@
-import { BookOpen, FolderPlus, LogOut } from 'lucide-react';
+import { BookOpen, FolderPlus, Inbox, LogOut } from 'lucide-react';
 
 interface OwnerModeBarProps {
+  unreadMessageCount: number;
   onNewProject: () => void;
   onNewReadingNote: () => void;
+  onOpenMessages: () => void;
   onSignOut: () => void;
 }
 
 export function OwnerModeBar({
+  unreadMessageCount,
   onNewProject,
   onNewReadingNote,
+  onOpenMessages,
   onSignOut,
 }: OwnerModeBarProps) {
   return (
@@ -40,6 +44,17 @@ export function OwnerModeBar({
         >
           <BookOpen className="w-3.5 h-3.5 text-[#1D4ED8]" />
           <span>+ New Reading Note</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onOpenMessages}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#09090B] bg-white border border-[#CBD5E1] rounded-md hover:border-[#09090B] hover:bg-[#FAFAFA] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+        >
+          <Inbox className="w-3.5 h-3.5 text-[#1D4ED8]" />
+          <span>
+            Messages{unreadMessageCount > 0 ? ` (${unreadMessageCount})` : ''}
+          </span>
         </button>
 
         <button

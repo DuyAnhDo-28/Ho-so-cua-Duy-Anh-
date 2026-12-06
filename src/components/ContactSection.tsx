@@ -5,6 +5,11 @@ import { PROFILE } from '../data/portfolioData';
 interface ContactSectionProps {
   copiedEmail: boolean;
   onCopyEmail: () => void;
+  onSendMessage: (input: {
+    name: string;
+    email: string;
+    message: string;
+  }) => Promise<void>;
 }
 
 interface FormState {
@@ -17,6 +22,7 @@ interface FormErrors {
   name?: string;
   email?: string;
   message?: string;
+  submit?: string;
 }
 
 const INITIAL_FORM: FormState = {
@@ -27,7 +33,11 @@ const INITIAL_FORM: FormState = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function ContactSection({ copiedEmail, onCopyEmail }: ContactSectionProps) {
+export function ContactSection({
+  copiedEmail,
+  onCopyEmail,
+  onSendMessage,
+}: ContactSectionProps) {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -36,22 +46,30 @@ export function ContactSection({ copiedEmail, onCopyEmail }: ContactSectionProps
   const validate = (data: FormState): FormErrors => {
     const nextErrors: FormErrors = {};
 
-    if (data.name.trim().length < 2) {
+    const trimmedName = data.name.trim();
+    const trimmedEmail = data.email.trim();
+    const trimmedMessage = data.message.trim();
+
+    if (trimmedName.length < 2) {
       nextErrors.name = 'Please enter your name (at least 2 characters).';
+    } else if (trimmedName.length > 120) {
+      nextErrors.name = 'Name must be 120 characters or fewer.';
     }
 
-    if (!EMAIL_PATTERN.test(data.email.trim())) {
+    if (!EMAIL_PATTERN.test(trimmedEmail) || trimmedEmail.length > 160) {
       nextErrors.email = 'Please enter a valid email address.';
     }
 
-    if (data.message.trim().length < 10) {
+    if (trimmedMessage.length < 10) {
       nextErrors.message = 'Please enter a message of at least 10 characters.';
+    } else if (trimmedMessage.length > 2000) {
+      nextErrors.message = 'Message must be 2,000 characters or fewer.';
     }
 
     return nextErrors;
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const validationErrors = validate(form);
 
@@ -63,10 +81,22 @@ export function ContactSection({ copiedEmail, onCopyEmail }: ContactSectionProps
     setErrors({});
     setIsSubmitting(true);
 
-    window.setTimeout(() => {
-      setSubmittedRecord({ ...form });
+    try {
+      const cleanPayload = {
+        name: form.name.trim(),
+        email: form.email.trim(),
+        message: form.message.trim(),
+      };
+      await onSendMessage(cleanPayload);
+      setSubmittedRecord(cleanPayload);
+    } catch {
+      setErrors({
+        submit:
+          'Unable to send your message right now. Please try again or reach out via direct email.',
+      });
+    } finally {
       setIsSubmitting(false);
-    }, 350);
+    }
   };
 
   const handleReset = () => {
@@ -181,6 +211,7 @@ export function ContactSection({ copiedEmail, onCopyEmail }: ContactSectionProps
                     <input
                       id="contact-name"
                       type="text"
+                      maxLength={120}
                       value={form.name}
                       onChange={(e) => {
                         setForm((prev) => ({ ...prev, name: e.target.value }));
@@ -209,6 +240,7 @@ export function ContactSection({ copiedEmail, onCopyEmail }: ContactSectionProps
                     <input
                       id="contact-email"
                       type="email"
+                      maxLength={160}
                       value={form.email}
                       onChange={(e) => {
                         setForm((prev) => ({ ...prev, email: e.target.value }));
@@ -243,6 +275,7 @@ export function ContactSection({ copiedEmail, onCopyEmail }: ContactSectionProps
                   <textarea
                     id="contact-message"
                     rows={4}
+                    maxLength={2000}
                     value={form.message}
                     onChange={(e) => {
                       setForm((prev) => ({ ...prev, message: e.target.value }));
@@ -262,6 +295,15 @@ export function ContactSection({ copiedEmail, onCopyEmail }: ContactSectionProps
                     </p>
                   )}
                 </div>
+
+                {errors.submit && (
+                  <div
+                    role="alert"
+                    className="p-3.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-xs leading-relaxed text-[#991B1B]"
+                  >
+                    {errors.submit}
+                  </div>
+                )}
 
                 <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
                   <p className="text-xs text-[#71717A]">

@@ -53,6 +53,29 @@ export interface ReadingNoteDraftInput {
   appliedMarketingLens: string;
 }
 
+export interface ContactMessageDraftInput {
+  name: string;
+  email: string;
+  message: string;
+}
+
+export interface ContactMessageItem {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  isRead: boolean;
+  createdAtMs: number;
+}
+
+interface StoredContactMessageDoc {
+  name: string;
+  email: string;
+  message: string;
+  isRead: boolean;
+  createdAt?: Timestamp;
+}
+
 interface StoredProjectDoc {
   title: string;
   summary: string;
@@ -268,6 +291,8 @@ export function usePortfolioStore() {
   >([]);
   const [notesLoaded, setNotesLoaded] = useState(false);
 
+  const [contactMessages, setContactMessages] = useState<ContactMessageItem[]>([]);
+
   const isAdmin = isAuthorizedOwner(user);
 
   // Strict auth listener — immediately revoke non-owner accounts
@@ -365,6 +390,43 @@ export function usePortfolioStore() {
 
     return unsubscribe;
   }, []);
+
+  // Real-time owner-only listener for visitor contact messages (strictly gated on authReady && isAdmin)
+  useEffect(() => {
+    if (!authReady || !isAdmin) {
+      setContactMessages([]);
+      return;
+    }
+
+    const path = 'contactMessages';
+    const q = query(collection(db, path), limit(50));
+
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const items: ContactMessageItem[] = snapshot.docs
+          .map((snap) => {
+            const data = snap.data() as StoredContactMessageDoc;
+            return {
+              id: snap.id,
+              name: data.name,
+              email: data.email,
+              message: data.message,
+              isRead: Boolean(data.isRead),
+              createdAtMs: data.createdAt ? data.createdAt.toMillis() : Date.now(),
+            };
+          })
+          .sort((a, b) => b.createdAtMs - a.createdAtMs);
+
+        setContactMessages(items);
+      },
+      (error) => {
+        handleFirestoreError(error, OperationType.LIST, path);
+      }
+    );
+
+    return unsubscribe;
+  }, [authReady, isAdmin]);
 
   const hasFirestoreProjects = firestoreProjects.length > 0;
   const hasFirestoreNotes = firestoreNotes.length > 0;
@@ -630,6 +692,75 @@ export function usePortfolioStore() {
     [hasFirestoreNotes, isAdmin, user]
   );
 
+  const sendContactMessage = useCallback(
+    async (input: ContactMessageDraftInput): Promise<void> => {
+      const cleanName = clampString(input.name, 120);
+      const cleanEmail = clampString(input.email, 160);
+      const cleanMessage = clampString(input.message, 2000);
+
+      if (cleanName.length < 2) {
+        throw new Error('Please enter your name (at least 2 characters).');
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || cleanEmail.length < 5) {
+        throw new Error('Please enter a valid email address.');
+      }
+      if (cleanMessage.length < 10) {
+        throw new Error('Please enter a message of at least 10 characters.');
+      }
+
+      const path = 'contactMessages';
+      const randomPart = Math.random().toString(36).slice(2, 8);
+      const messageId = `msg-${Date.now().toString(36)}-${randomPart}`;
+
+      try {
+        await setDoc(doc(db, path, messageId), {
+          name: cleanName,
+          email: cleanEmail,
+          message: cleanMessage,
+          isRead: false,
+          createdAt: serverTimestamp(),
+        });
+      } catch (error) {
+        handleFirestoreError(error, OperationType.CREATE, `${path}/${messageId}`);
+      }
+    },
+    []
+  );
+
+  const toggleMessageRead = useCallback(
+    async (messageId: string, nextIsRead: boolean): Promise<void> => {
+      if (!isAdmin || !user) {
+        throw new Error('Unauthorized: owner sign-in required.');
+      }
+      const path = `contactMessages/${messageId}`;
+      try {
+        await updateDoc(doc(db, 'contactMessages', messageId), {
+          isRead: nextIsRead,
+        });
+      } catch (error) {
+        handleFirestoreError(error, OperationType.UPDATE, path);
+      }
+    },
+    [isAdmin, user]
+  );
+
+  const deleteContactMessage = useCallback(
+    async (messageId: string): Promise<void> => {
+      if (!isAdmin || !user) {
+        throw new Error('Unauthorized: owner sign-in required.');
+      }
+      const path = `contactMessages/${messageId}`;
+      try {
+        await deleteDoc(doc(db, 'contactMessages', messageId));
+      } catch (error) {
+        handleFirestoreError(error, OperationType.DELETE, path);
+      }
+    },
+    [isAdmin, user]
+  );
+
+  const unreadMessageCount = contactMessages.filter((msg) => !msg.isRead).length;
+
   return {
     user,
     authReady,
@@ -641,11 +772,16 @@ export function usePortfolioStore() {
     projectsLoaded,
     readingNotes,
     notesLoaded,
+    contactMessages,
+    unreadMessageCount,
     signInAsOwner,
     signOutOwner,
     saveProject,
     deleteProject,
     saveReadingNote,
     deleteReadingNote,
+    sendContactMessage,
+    toggleMessageRead,
+    deleteContactMessage,
   };
 }

@@ -29,6 +29,6 @@
 
 - **Shadow Update Test**: Blocked via `hasOnly` in both `isValidProject` / `isValidReadingNote` and `affectedKeys().hasOnly(...)`.
 - **Email Spoofing Test**: Blocked via `request.auth.token.email_verified == true`.
-- **PII Blanket Test**: No PII collection exists; public portfolio documents contain zero private user PII.
+- **PII Blanket Test**: Visitor contact inquiries in `/contactMessages/{messageId}` contain sender PII (`name`, `email`, `message`) and are strictly isolated: public visitors are permitted only validated `create` (`isRead == false`, `createdAt == request.time`), while `get`, `list`, `update`, and `delete` are exclusively restricted to `isOwnerAdmin()`. Public portfolio documents (`/projects`, `/readingNotes`) contain zero private user PII.
 - **Query Trust Test**: `allow list` explicitly checks `existing().isPublished == true || isOwnerAdmin()` so public clients cannot list unpublished drafts.
 - **Value Poisoning Test**: `isValidProject(incoming())` / `isValidReadingNote(incoming())` wraps every `create` and `update`.

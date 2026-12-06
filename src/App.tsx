@@ -10,6 +10,7 @@ import { HeroSection } from './components/HeroSection';
 import { JourneySection } from './components/JourneySection';
 import { Navbar } from './components/Navbar';
 import { OwnerLoginModal } from './components/OwnerLoginModal';
+import { OwnerMessagesDrawer } from './components/OwnerMessagesDrawer';
 import { OwnerModeBar } from './components/OwnerModeBar';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -26,17 +27,23 @@ function PortfolioApp() {
     clearAuthError,
     projects,
     readingNotes,
+    contactMessages,
+    unreadMessageCount,
     signInAsOwner,
     signOutOwner,
     saveProject,
     deleteProject,
     saveReadingNote,
     deleteReadingNote,
+    sendContactMessage,
+    toggleMessageRead,
+    deleteContactMessage,
   } = usePortfolioStore();
 
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState<AdminDrawerMode>(null);
+  const [messagesDrawerOpen, setMessagesDrawerOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -116,7 +123,11 @@ function PortfolioApp() {
           onDeleteNote={deleteReadingNote}
         />
         <JourneySection />
-        <ContactSection copiedEmail={copiedEmail} onCopyEmail={handleCopyEmail} />
+        <ContactSection
+          copiedEmail={copiedEmail}
+          onCopyEmail={handleCopyEmail}
+          onSendMessage={sendContactMessage}
+        />
       </main>
 
       <Footer onTriggerOwnerLogin={handleTriggerOwnerLogin} />
@@ -139,10 +150,22 @@ function PortfolioApp() {
       {isAdmin && (
         <>
           <OwnerModeBar
-            onNewProject={() => setDrawerMode({ kind: 'project' })}
-            onNewReadingNote={() => setDrawerMode({ kind: 'reading-note' })}
+            unreadMessageCount={unreadMessageCount}
+            onNewProject={() => {
+              setMessagesDrawerOpen(false);
+              setDrawerMode({ kind: 'project' });
+            }}
+            onNewReadingNote={() => {
+              setMessagesDrawerOpen(false);
+              setDrawerMode({ kind: 'reading-note' });
+            }}
+            onOpenMessages={() => {
+              setDrawerMode(null);
+              setMessagesDrawerOpen(true);
+            }}
             onSignOut={() => {
               setDrawerMode(null);
+              setMessagesDrawerOpen(false);
               void signOutOwner();
             }}
           />
@@ -152,6 +175,14 @@ function PortfolioApp() {
             onClose={() => setDrawerMode(null)}
             onSaveProject={saveProject}
             onSaveReadingNote={saveReadingNote}
+          />
+
+          <OwnerMessagesDrawer
+            open={messagesDrawerOpen}
+            messages={contactMessages}
+            onClose={() => setMessagesDrawerOpen(false)}
+            onToggleRead={toggleMessageRead}
+            onDelete={deleteContactMessage}
           />
         </>
       )}

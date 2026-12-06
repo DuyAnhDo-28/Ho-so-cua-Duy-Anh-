@@ -40,6 +40,13 @@ service cloud.firestore {
       return val is string && val.size() >= minLen && val.size() <= maxLen;
     }
 
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 5
+        && email.size() <= 160
+        && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
     function isValidSection(sec) {
       return sec is map
         && sec.keys().hasAll(['index', 'heading', 'body'])
@@ -47,6 +54,29 @@ service cloud.firestore {
         && isValidString(sec.index, 1, 10)
         && isValidString(sec.heading, 2, 100)
         && isValidString(sec.body, 2, 2000);
+    }
+
+    function isValidContactMessage(data) {
+      return data is map
+        && data.keys().hasAll([
+          'name',
+          'email',
+          'message',
+          'isRead',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'name',
+          'email',
+          'message',
+          'isRead',
+          'createdAt'
+        ])
+        && isValidString(data.name, 2, 120)
+        && isValidEmail(data.email)
+        && isValidString(data.message, 10, 2000)
+        && data.isRead is bool
+        && data.createdAt is timestamp;
     }
 
     // -------------------------------------------------------------------------
@@ -233,6 +263,30 @@ service cloud.firestore {
         ]);
 
       allow delete: if isOwnerAdmin() && isValidId(noteId);
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /contactMessages/{messageId} (PII Isolated — Owner-Only Read)
+    // -------------------------------------------------------------------------
+    match /contactMessages/{messageId} {
+      allow get: if isOwnerAdmin() && isValidId(messageId);
+      allow list: if isOwnerAdmin();
+
+      allow create: if isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().isRead == false
+        && incoming().createdAt == request.time;
+
+      allow update: if isOwnerAdmin()
+        && isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().name == existing().name
+        && incoming().email == existing().email
+        && incoming().message == existing().message
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['isRead']);
+
+      allow delete: if isOwnerAdmin() && isValidId(messageId);
     }
   }
 }
