@@ -461,8 +461,18 @@ export function usePortfolioStore() {
           : '';
       if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
         setAuthError(null);
+      } else if (code === 'auth/popup-blocked') {
+        setAuthError(
+          'Your browser blocked the Google sign-in popup. Please allow popups for this site or open the app in a new tab.'
+        );
+      } else if (code === 'auth/unauthorized-domain') {
+        setAuthError(
+          `This domain (${window.location.hostname}) is not authorized in Firebase Authentication yet. Add it under Firebase Console → Authentication → Settings → Authorized domains.`
+        );
       } else {
-        setAuthError('Unable to sign in with Google right now. Please try again.');
+        setAuthError(
+          `Unable to sign in with Google (${code || 'unknown error'}). Try opening the app in a new tab and signing in again.`
+        );
       }
       return false;
     } finally {
